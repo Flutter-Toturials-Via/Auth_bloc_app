@@ -44,13 +44,10 @@ class AuthenticationRepository {
   }
 
   /// Creates a new user with the provided [email] and [password].
-  /// 
+  ///
   /// This is a mock implementation that accepts any email/password combination
   /// for educational purposes.
-  Future<void> signUp({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> signUp({required String email, required String password}) async {
     await Future.delayed(
       const Duration(milliseconds: 300),
       () => throw AuthenticationFailure('Sign up not implemented in this demo'),
@@ -58,30 +55,23 @@ class AuthenticationRepository {
   }
 
   /// Signs in with the provided [email] and [password].
-  /// 
+  ///
   /// This is a mock implementation that accepts:
   /// - email: test@example.com
   /// - password: password123
-  Future<void> logIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> logIn({required String email, required String password}) async {
     await Future.delayed(const Duration(milliseconds: 300));
-    
+
     // Mock authentication - in real app, this would call an API
     if (email == 'test@example.com' && password == 'password123') {
-      final user = User(
-        id: '1',
-        email: email,
-        name: 'John Doe',
-      );
-      
+      final user = User(id: '1', email: email, name: 'Alireza Shafaee');
+
       // Save user to local storage
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('user_id', user.id);
       await prefs.setString('user_email', user.email);
       await prefs.setString('user_name', user.name);
-      
+
       _controller.add(user);
     } else {
       throw const AuthenticationFailure('Invalid email or password');
@@ -96,7 +86,7 @@ class AuthenticationRepository {
     await prefs.remove('user_id');
     await prefs.remove('user_email');
     await prefs.remove('user_name');
-    
+
     _controller.add(User.empty);
   }
 

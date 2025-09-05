@@ -1,5 +1,5 @@
+import 'package:auth_bloc/login/view/widgets/login_form.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -27,6 +27,8 @@ class LoginPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text('please Sing in'),
+
+                LoginForm(),
               ],
             ),
           ),
