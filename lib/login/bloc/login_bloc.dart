@@ -56,13 +56,14 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   }
 
   Future<void> _onSubmit(LoginSubmitted event, Emitter<LoginState> emit) async {
+    if (state.submitStatus.isInProgress) {
+      return;
+    }
     if (state.isValid) {
+      emit(
+        state.copyWith(submitStatus: FormzSubmissionStatus.inProgress),
+      ); //-> loading
       try {
-        emit(
-          state.copyWith(submitStatus: FormzSubmissionStatus.inProgress),
-        ); //-> loading
-
-        print('submit click happened');
         //call api and get results
         //await ---> api call
         await _authenticationRepository.logIn(
@@ -70,7 +71,12 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           password: state.password.value,
         );
 
-        emit(state.copyWith(submitStatus: FormzSubmissionStatus.success));
+        emit(
+          state.copyWith(
+            submitStatus: FormzSubmissionStatus.success,
+            errorMessage: '',
+          ),
+        );
       } on AuthenticationFailure catch (e) {
         emit(
           state.copyWith(

@@ -1,5 +1,4 @@
 import 'package:auth_bloc/login/bloc/login_bloc.dart';
-import 'package:auth_bloc/login/bloc/models/email.dart';
 import 'package:auth_bloc/login/bloc/models/models.dart';
 import 'package:authentication_repository/authentication_repository.dart';
 import 'package:flutter/material.dart';
@@ -12,8 +11,9 @@ class LoginForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          LoginBloc(authenticationRepository: AuthenticationRepository()),
+      create: (context) => LoginBloc(
+        authenticationRepository: context.read<AuthenticationRepository>(),
+      ),
       child: LoginFormView(),
     );
   }
@@ -83,6 +83,11 @@ class LoginFormView extends StatelessWidget {
                   ? Text('${state.errorMessage}')
                   : const SizedBox(),
             ),
+          ),
+          BlocBuilder<LoginBloc, LoginState>(
+            builder: (context, state) => state.submitStatus.isSuccess
+                ? Text('successfull!!', style: TextStyle(color: Colors.black))
+                : const SizedBox(),
           ),
         ],
       ),

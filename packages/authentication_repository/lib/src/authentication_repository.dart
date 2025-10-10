@@ -62,6 +62,7 @@ class AuthenticationRepository {
   Future<void> logIn({required String email, required String password}) async {
     await Future.delayed(const Duration(milliseconds: 300));
 
+    ///
     // Mock authentication - in real app, this would call an API
     if (email == 'test@example.com' && password == 'password123') {
       final user = User(id: '1', email: email, name: 'Alireza Shafaee');

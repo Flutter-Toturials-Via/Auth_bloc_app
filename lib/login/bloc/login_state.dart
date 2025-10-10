@@ -16,7 +16,13 @@ class LoginState extends Equatable {
   final String? errorMessage;
 
   @override
-  List<Object?> get props => [email, password];
+  List<Object?> get props => [
+    email,
+    password,
+    submitStatus,
+    isValid,
+    errorMessage,
+  ];
 
   LoginState copyWith({
     Email? email,
